@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { contact } from '@/lib/site'
 import Header from '@/components/site/Header'
 import Hero from '@/components/site/home/Hero'
 import Board from '@/components/site/home/Board'
@@ -43,8 +44,8 @@ const localBusinessSchema = {
   name: "Mehta Technologies",
   image: "https://mehtatechnologies.com/og.png",
   url: "https://mehtatechnologies.com",
-  telephone: "+91-98765-43210",
-  email: "hello@mehtatechnologies.com",
+  telephone: contact.tel.replace("tel:", ""),
+  email: contact.email,
   priceRange: "₹₹₹",
   address: { "@type": "PostalAddress", addressLocality: "Ahmedabad", addressRegion: "GJ", postalCode: "380001", addressCountry: "IN" },
   geo: { "@type": "GeoCoordinates", latitude: 23.0225, longitude: 72.5714 },

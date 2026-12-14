@@ -8,6 +8,7 @@ import MotionProvider from "@/components/MotionProvider";
 import ConsultModal from "@/components/site/ConsultModal";
 import FloatingContact from "@/components/site/FloatingContact";
 import Preloader from "@/components/site/Preloader";
+import { contact } from "@/lib/site";
 import ScrollProgress from "@/components/site/ScrollProgress";
 import Reveal from "@/components/site/Reveal";
 
@@ -105,8 +106,8 @@ const organizationSchema = {
   logo: "https://mehtatechnologies.com/brand/mehta-logo-icon-light.png",
   description:
     "Ahmedabad-based web development agency specialising in websites, e-commerce stores, custom software, and performance marketing.",
-  email: "hello@mehtatechnologies.com",
-  telephone: "+91-98765-43210",
+  email: contact.email,
+  telephone: contact.tel.replace("tel:", ""),
   address: [
     { "@type": "PostalAddress", addressLocality: "Ahmedabad", addressRegion: "GJ", addressCountry: "IN" },
   ],

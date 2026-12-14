@@ -1,6 +1,5 @@
 'use client'
-import { useEffect, useState } from 'react'
-import Image from 'next/image'
+import Pendulum from './Pendulum'
 import { Phone, MessageCircle } from 'lucide-react'
 import { contact, stats } from '@/lib/site'
 import { btnClass, Arrow } from '../ui'
@@ -17,28 +16,6 @@ const ticks = [
   [1440, 480, 13, 2.28], [1536, 864, 9, 3.55], [1728, 672, 9, 1.59], [1728, 864, 13, 5.49], [1920, 960, 9, 0.46], [2016, 288, 13, 1.46],
   [2112, 96, 9, 4.57], [2112, 864, 13, 6.6], [2304, 96, 9, 1.67], [2400, 576, 9, 5.6], [2496, 288, 9, 3.04], [2592, 1056, 9, 4.32],
 ]
-
-// Typed rotating last line (benchmark: "Digital Future" → "Web Experiences" …).
-const phrases = ['Customers', 'Enquiries', 'Bookings', 'Sales']
-function Typed() {
-  const [i, setI] = useState(0)
-  const [n, setN] = useState(phrases[0].length)
-  const [phase, setPhase] = useState('rest')
-  useEffect(() => {
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    let t
-    if (phase === 'rest') t = setTimeout(() => setPhase('delete'), 2600)
-    else if (phase === 'delete') t = n > 0 ? setTimeout(() => setN(n - 1), 45) : setTimeout(() => { setI((i + 1) % phrases.length); setPhase('type') }, 200)
-    else if (phase === 'type') t = n < phrases[i].length ? setTimeout(() => setN(n + 1), 85) : setTimeout(() => setPhase('rest'), 0)
-    return () => clearTimeout(t)
-  }, [phase, n, i])
-  return (
-    <span className="mtx-hero-typed block whitespace-nowrap" aria-hidden="true" data-phase={phase}>
-      <span className="text-brand-gradient">{phrases[i].slice(0, n) || '​'}</span>
-      <span className="mtx-hero-caret" />
-    </span>
-  )
-}
 
 const stars = (color, size, seed) => ({
   backgroundColor: `color-mix(in oklab, ${color} ${seed}%, transparent)`,
@@ -74,29 +51,21 @@ export default function Hero() {
         </div>
       </div>
 
-      <div className="container-site relative z-20 grid flex-1 content-center items-center gap-y-10 pt-nav pb-12 lg:grid-cols-12 lg:gap-x-8 lg:pb-16">
-        <div className="min-w-0 pt-[5.75rem] text-center sm:pt-[7rem] lg:col-span-7 lg:pt-6 lg:text-left">
-          <p className="mtx-hero-in inline-flex max-w-full items-center gap-2 rounded-full border border-line bg-bg/80 px-3.5 py-1.5 text-[0.8125rem] leading-snug font-medium text-ink-2 shadow-lift sm:px-4 sm:text-small" style={{ '--mtx-d': 0 }}>
+      <div className="container-site relative z-20 flex flex-1 flex-col items-center pt-nav pb-12 text-center lg:pb-16">
+        <h1 id="hero-title" className="sr-only">Websites That Turn Visitors Into Customers, Enquiries, Bookings and Sales</h1>
+        <div className="mtx-hero-in w-full" data-in="fade" style={{ '--mtx-d': 0 }}>
+          <Pendulum />
+        </div>
+        <div className="min-w-0">
+          <p className="mtx-hero-in inline-flex max-w-full items-center gap-2 rounded-full border border-line bg-bg/80 px-3.5 py-1.5 text-[0.8125rem] leading-snug font-medium text-ink-2 shadow-lift sm:px-4 sm:text-small" style={{ '--mtx-d': 1 }}>
             <span className="size-1.5 shrink-0 rounded-full bg-brand" aria-hidden="true" />
             <span className="hidden sm:inline">Websites, E-Commerce, Software &amp; Digital Marketing</span>
             <span className="sm:hidden">Web, Software &amp; Marketing</span>
           </p>
-          <h1 id="hero-title" className="mt-6 font-hero text-[clamp(2.25rem,0.8rem+5.4vw,5.25rem)] leading-[0.95] font-extrabold tracking-[-0.042em] text-ink [font-stretch:92%] sm:mt-7">
-            <span className="block">
-              <span className="mtx-hero-word" style={{ '--mtx-w': 0 }}>Websites</span> <span className="mtx-hero-word" style={{ '--mtx-w': 1 }}>That</span>
-            </span>
-            <span className="block">
-              <span className="mtx-hero-word" style={{ '--mtx-w': 2 }}>Turn</span> <span className="mtx-hero-word" style={{ '--mtx-w': 3 }}>Visitors</span> <span className="mtx-hero-word" style={{ '--mtx-w': 4 }}>Into</span>
-            </span>
-            <span className="sr-only">Customers, Enquiries, Bookings and Sales</span>
-            <span className="mtx-hero-word block" style={{ '--mtx-w': 5 }}>
-              <Typed />
-            </span>
-          </h1>
-          <p className="mtx-hero-in mx-auto mt-6 max-w-[36rem] text-[1.0625rem] leading-relaxed text-pretty text-ink-2 sm:mt-7 sm:text-[1.1875rem] lg:mx-0" style={{ '--mtx-d': 1 }}>
+          <p className="mtx-hero-in mx-auto mt-6 max-w-[38rem] text-[1.0625rem] leading-relaxed text-pretty text-ink-2 sm:mt-7 sm:text-[1.1875rem]" style={{ '--mtx-d': 1 }}>
             {contact.city}&apos;s trusted partner for <span className="font-semibold text-brand-ink">Websites &amp; E-Commerce</span>, custom software and apps, and Google-ready digital marketing.
           </p>
-          <div className="mtx-hero-in mt-7 flex justify-center sm:mt-8 lg:justify-start" style={{ '--mtx-d': 2 }}>
+          <div className="mtx-hero-in mt-7 flex justify-center sm:mt-8" style={{ '--mtx-d': 2 }}>
             <a href={contact.tel} className="group inline-flex h-11 items-center gap-2.5 rounded-full border border-line pr-4 pl-1.5 text-[0.9375rem] font-semibold text-ink tabular-nums transition-colors duration-300 ease-out-expo hover:border-line-strong sm:h-12 sm:pr-5 sm:text-base">
               <span className="grid size-8 place-items-center rounded-full bg-brand-soft text-brand-ink sm:size-9">
                 <Phone aria-hidden="true" strokeWidth={2.25} className="size-3.5 sm:size-4" />
@@ -105,7 +74,7 @@ export default function Hero() {
               {contact.phone}
             </a>
           </div>
-          <div className="mtx-hero-in mt-7 flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 lg:justify-start" style={{ '--mtx-d': 3 }}>
+          <div className="mtx-hero-in mt-7 flex flex-wrap items-center justify-center gap-2.5 sm:gap-3" style={{ '--mtx-d': 3 }}>
             <button type="button" onClick={() => openConsult()} className={btnClass('primary', 'lg')}>
               <span>
                 <span className="hidden sm:inline">Get Free Consultation</span>
@@ -122,22 +91,14 @@ export default function Hero() {
               </span>
             </a>
           </div>
-          <dl className="mtx-hero-in mx-auto mt-9 grid max-w-[27rem] grid-cols-3 border-t border-line pt-5 sm:mt-10 lg:mx-0 lg:max-w-full" style={{ '--mtx-d': 4 }}>
+          <dl className="mtx-hero-in mx-auto mt-9 grid max-w-[27rem] grid-cols-3 border-t border-line pt-5 sm:mt-10" style={{ '--mtx-d': 4 }}>
             {stats.slice(0, 3).map((s, i) => (
-              <div key={s.label} className={`flex flex-col-reverse items-center justify-end gap-1 px-2 lg:items-start ${i ? 'border-l border-line lg:pl-5' : 'lg:pl-0'}`}>
-                <dt className="text-center text-[0.75rem] leading-snug text-muted lg:text-left">{s.label}</dt>
+              <div key={s.label} className={`flex flex-col-reverse items-center justify-end gap-1 px-2 ${i ? 'border-l border-line lg:pl-5' : 'lg:pl-0'}`}>
+                <dt className="text-center text-[0.75rem] leading-snug text-muted">{s.label}</dt>
                 <dd className="font-hero text-[1.625rem] leading-none font-bold tracking-[-0.03em] text-ink tabular-nums [font-stretch:92%] sm:text-[1.875rem]">{s.value}</dd>
               </div>
             ))}
           </dl>
-        </div>
-        <div className="relative hidden lg:col-span-5 lg:block">
-          <div className="mtx-hero-in relative mx-auto aspect-square w-full max-w-[34rem]" data-in="fade" style={{ '--mtx-d': 3 }}>
-            <div className="mtx-hero-float absolute inset-[8%] grid place-items-center">
-              <Image src="/brand/mark-cobalt.png" alt="" width={345} height={256} priority className="mtx-hero-mark-flat pointer-events-none h-auto w-[86%] select-none dark:hidden" />
-              <Image src="/brand/mark-white.png" alt="" width={345} height={256} priority className="mtx-hero-mark-flat pointer-events-none hidden h-auto w-[86%] select-none dark:block" />
-            </div>
-          </div>
         </div>
       </div>
       <div className="container-site pointer-events-none absolute inset-x-0 bottom-5 z-20 hidden sm:flex sm:justify-center" aria-hidden="true">

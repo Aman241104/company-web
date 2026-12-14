@@ -112,7 +112,7 @@ const organizationSchema = {
   ],
   sameAs: [
     "https://linkedin.com/company/mehta-technologies",
-    "https://instagram.com/mehtatechnologies",
+    "https://instagram.com/mehta_technologies",
   ],
   foundingDate: "2019",
   numberOfEmployees: { "@type": "QuantitativeValue", value: 18 },

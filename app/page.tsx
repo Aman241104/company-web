@@ -57,7 +57,7 @@ const localBusinessSchema = {
   areaServed: { "@type": "Country", name: "India" },
   sameAs: [
     "https://linkedin.com/company/mehta-technologies",
-    "https://instagram.com/mehtatechnologies",
+    "https://instagram.com/mehta_technologies",
   ],
   knowsAbout: [
     "Web Development", "E-Commerce Development", "Custom Software Development",
